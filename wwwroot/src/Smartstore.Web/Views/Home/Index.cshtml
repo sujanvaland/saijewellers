@@ -1,0 +1,52 @@
+﻿@{
+    Assets.BodyAttributes.AppendCssClass("home");
+    Assets.AppendTitleParts((string)ViewBag.MetaTitle);
+    Assets.AppendMetaDescriptionParts((string)ViewBag.MetaDescription);
+    Assets.AppendMetaKeywordsParts((string)ViewBag.MetaKeywords);
+}
+
+<div class="page home-page">
+<div class="slick-slider homebanner" style="display:none">
+  <div class="element element-1"><img src="~/images/banner1.jpg"/></div>
+        <div class="element element-1"><img src="~/images/banner2.jpg" /></div>
+        <div class="element element-1"><img src="~/images/banner3.jpg" /></div>
+</div>
+
+    <div class="page-body container">
+        <zone name="home_page_top" /> 
+
+        @await Component.InvokeAsync("TopicBlock", new { systemName = "HomePageText", isLead = true })
+        <zone name="home_page_after_intro" />
+
+        <h2>Our Collections</h2>
+        @await Component.InvokeAsync("HomeCategories")
+        <zone name="home_page_after_categories" />
+
+        <div class="advertisementbox">
+            <img src="~/images/img_advertise.jpg" alt=""/>
+        </div>
+        <div class="featureproduct">
+        @await Component.InvokeAsync("HomeProducts")
+        <zone name="home_page_after_products" />
+        </div>
+
+         <div class="advertisementbox">
+            <img src="~/images/img_advertise2.jpg" alt=""/>
+        </div>
+
+        @await Component.InvokeAsync("HomeBestsellers")
+        <zone name="home_page_after_bestsellers" />
+
+        @* @await Component.InvokeAsync("HomeBrands")
+        <zone name="home_page_after_manufacturers" /> *@
+
+        @await Component.InvokeAsync("PopularProductTags")
+        <zone name="home_page_after_tags" />
+
+        @* TODO: (mc) find more intelligent way of rendering RecentlyViewedProducts globally *@
+        @* @await Component.InvokeAsync("RecentlyViewedProducts") *@
+
+        <zone name="home_page_bottom" />
+    </div>
+</div>
+
